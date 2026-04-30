@@ -1,11 +1,10 @@
 import { Component } from '@angular/core';
+import { BuilderComponent } from './builder/builder.component';
 
 @Component({
   selector: 'app-root',
-  imports: [],
-  templateUrl: './app.component.html',
-  styleUrl: './app.component.scss'
+  standalone: true,
+  imports: [BuilderComponent],
+  template: `<app-builder />`
 })
-export class AppComponent {
-  title = 'landing-builder';
-}
+export class AppComponent {}

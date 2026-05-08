@@ -10,13 +10,29 @@ LandingBuilder is a visual drag-and-drop page builder that allows users to desig
 - **Exporting pages** to standalone HTML/CSS
 - **Managing components** through an organized sidebar interface
 
+## Templates
+
+LandingBuilder comes with 4 professionally designed templates to get you started quickly:
+
+- **🚀 SaaS Product**: Perfect for software companies and tech startups
+- **🎨 Creative Agency**: Ideal for design studios and creative agencies  
+- **🍽️ Restaurant**: Great for restaurants and food businesses
+- **💼 Portfolio**: Perfect for personal portfolios and freelancers
+
+To use a template:
+1. Click the "🎨 Templates" button in the top navigation
+2. Choose from the available templates or start with a blank canvas
+3. Customize the content and styling to match your needs
+4. Export your landing page when ready
+
 ## Features
 
 - 📝 **Multiple Section Types**: Header, Hero, Features, About, Contact, and Footer components
 - 🎨 **Real-time Preview**: See changes instantly on the canvas
 - 🖼️ **Visual Editor**: Intuitive sidebar for editing section properties
-- 💾 **Export Functionality**: Export your landing page as standalone HTML/CSS files
-- 🚀 **Angular Project Export**: Generate complete, runnable Angular projects from your designs
+- 💾 **Dual Export Options**: Export as standalone HTML/CSS or complete Angular projects
+- 📋 **Pre-built Templates**: Choose from SaaS, Agency, Restaurant, and Portfolio templates
+- ✨ **Start Fresh or Templated**: Build from scratch or use professional templates
 - 📱 **Responsive Design**: Built with SCSS for flexible styling
 - ⚡ **Performance**: Angular 19 with optimized compilation
 
@@ -30,15 +46,17 @@ src/
 │   │   ├── editor-panel/    # Property editor
 │   │   └── sidebar/         # Section management
 │   ├── core/                # Core services and models
-│   │   ├── models/          # Data models (Section, etc.)
-│   │   └── services/        # Builder and Export services
+│   │   ├── data/            # Static data (templates)
+│   │   ├── models/          # Data models (Section, PageTemplate)
+│   │   └── services/        # Builder, Export, and ExportAngular services
 │   └── sections/            # Reusable section components
 │       ├── header/
 │       ├── hero/
 │       ├── features/
 │       ├── about/
 │       ├── contact/
-│       └── footer/
+│       ├── footer/
+│       └── template/        # Template selection modal
 ├── main.ts                  # Application entry point
 ├── styles.scss              # Global styles
 └── index.html               # Root HTML
@@ -120,6 +138,27 @@ For more schematics options:
 ng generate --help
 ```
 
+## Architecture
+
+### Core Services
+
+- **BuilderService**: Manages the state of sections and provides methods for adding, updating, and removing sections
+- **ExportService**: Handles exporting the created landing page to HTML/CSS files
+- **ExportAngularService**: Generates complete, runnable Angular projects from designs
+
+### Models
+
+- **Section**: Represents a page section with properties and configuration
+- **PageTemplate**: Defines pre-built templates with complete section configurations
+
+### Components
+
+- **Builder**: Main component orchestrating the entire builder interface
+- **Canvas**: Renders the preview of the landing page
+- **EditorPanel**: Allows editing properties of selected sections
+- **Sidebar**: Displays available sections and manages the section tree
+- **TemplatesModal**: Modal for selecting and applying pre-built templates
+
 ## Export Functionality
 
 LandingBuilder provides two export options to suit different needs:
@@ -138,12 +177,11 @@ Generate a complete, runnable Angular project that includes:
 
 To export an Angular project:
 1. Design your landing page in the builder
-2. Click the "Export Angular Project" button
+2. Click the "⬇️ Export Angular Folder" button
 3. Download the generated ZIP file
 4. Extract and run `npm install` then `ng serve`
 
 The exported project is a fully functional Angular application that you can customize further or deploy independently.
-- **Sidebar**: Displays available sections and manages the section tree
 
 ## Available Scripts
 
@@ -156,13 +194,13 @@ The exported project is a fully functional Angular application that you can cust
 
 ## Dependencies
 
-- **jszip** - ZIP file generation for Angular project exports
 ### Production
 - **@angular/core** - Angular framework
 - **@angular/forms** - Form handling
 - **@angular/router** - Routing
 - **rxjs** - Reactive programming
 - **uuid** - Unique ID generation
+- **jszip** - ZIP file generation for Angular project exports
 
 ### Development
 - **@angular/cli** - Angular command line tool

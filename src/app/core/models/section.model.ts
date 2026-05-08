@@ -68,3 +68,10 @@ export interface HeaderData {
 }
 
 export type SectionData = HeaderData | HeroData | AboutData | FeaturesData | ContactData | FooterData;
+
+export interface PageTemplate {
+  id: string;
+  name: string;
+  thumbnail: string;
+  sections: Omit<Section, 'id'>[];
+}

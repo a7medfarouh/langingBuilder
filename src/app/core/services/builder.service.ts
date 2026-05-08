@@ -4,9 +4,10 @@ import {
   SectionType,
   SectionData,
   HeaderData,
+  PageTemplate,
 } from '../models/section.model';
 import { v4 as uuidv4 } from 'uuid';
-
+import { PAGE_TEMPLATES } from '../data/templates.data';
 @Injectable({ providedIn: 'root' })
 export class BuilderService {
   private _sections = signal<Section[]>([]);
@@ -146,4 +147,25 @@ export class BuilderService {
     const saved = localStorage.getItem('builder_sections');
     if (saved) this._sections.set(JSON.parse(saved));
   }
+
+  get templates(): PageTemplate[] {
+  return PAGE_TEMPLATES;
+}
+
+  applyTemplate(templateId: string): void {
+  const template = PAGE_TEMPLATES.find(t => t.id === templateId);
+  if (!template) return;
+
+  const sections: Section[] = template.sections.map(s => ({
+    ...s,
+    id: uuidv4()
+  }));
+
+  this._sections.set(sections);
+  this._selectedId.set(null);
+}
+clearSections(): void {
+  this._sections.set([]);
+  this._selectedId.set(null);
+}
 }

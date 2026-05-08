@@ -95,57 +95,38 @@ import { HeaderData } from '../../core/models/section.model';
       </div>
     </main>
   `,
-  styles: [
-    `
-      .canvas {
-        background: #f3f4f6;
-        overflow-y: auto;
-        padding: 2rem;
-      }
-      .page-frame {
-        max-width: 1000px;
-        margin: 0 auto;
-        background: #fff;
-        box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
-        border-radius: 12px;
-        overflow: hidden;
-      }
-      .section-wrapper {
-        position: relative;
-        cursor: pointer;
-      }
-      .section-wrapper:hover .section-overlay {
-        opacity: 1;
-      }
-      .section-wrapper.active {
-        outline: 2px solid #6366f1;
-      }
-      .section-overlay {
-        position: absolute;
-        top: 8px;
-        right: 8px;
-        opacity: 0;
-        transition: opacity 0.2s;
-        pointer-events: none;
-      }
-      .section-label {
-        background: #6366f1;
-        color: #fff;
-        font-size: 0.75rem;
-        padding: 4px 10px;
-        border-radius: 999px;
-        font-weight: 500;
-      }
-      .empty-canvas {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        min-height: 60vh;
-        color: #9ca3af;
-        font-size: 1rem;
-      }
-    `,
-  ],
+  styles: [`
+ .canvas  {
+    background: #f3f4f6;
+    overflow-y: scroll;
+    padding: 4rem 2rem;
+    min-height: 0;
+    height: 100vh;
+}
+.page-frame {
+  max-width: 1000px;
+  margin: 0 auto;
+  background: #fff;
+  box-shadow: 0 4px 24px rgba(0,0,0,.08);
+  border-radius: 12px;
+  overflow: visible;
+}
+  .section-wrapper { position: relative; cursor: pointer; }
+  .section-wrapper:hover .section-overlay { opacity: 1; }
+  .section-wrapper.active { outline: 2px solid #6366f1; }
+  .section-overlay {
+    position: absolute; top: 8px; right: 8px;
+    opacity: 0; transition: opacity .2s; pointer-events: none;
+  }
+  .section-label {
+    background: #6366f1; color: #fff; font-size: .75rem;
+    padding: 4px 10px; border-radius: 999px; font-weight: 500;
+  }
+  .empty-canvas {
+    display: flex; align-items: center; justify-content: center;
+    min-height: 60vh; color: #9ca3af; font-size: 1rem;
+  }
+`],
 })
 export class CanvasComponent {
   private builder = inject(BuilderService);
@@ -171,5 +152,7 @@ export class CanvasComponent {
   asFooter(d: SectionData): FooterData {
     return d as FooterData;
   }
-  asHeader(d: SectionData): HeaderData { return d as HeaderData; }
+  asHeader(d: SectionData): HeaderData {
+    return d as HeaderData;
+  }
 }

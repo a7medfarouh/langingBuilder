@@ -53,27 +53,47 @@ import { BuilderService } from '../../core/services/builder.service';
     </aside>
   `,
   styles: [`
-    .sidebar { border-right: 1px solid #e5e7eb; background: #fafafa; overflow-y: auto; }
-    .sidebar-block { padding: 1rem; border-bottom: 1px solid #f0f0f0; }
-    .label { font-size: .7rem; font-weight: 600; color: #9ca3af; text-transform: uppercase;
-             letter-spacing: .08em; margin-bottom: .75rem; }
-    .section-buttons { display: flex; flex-direction: column; gap: .5rem; }
-    .add-btn { padding: 8px 12px; border: 1px dashed #d1d5db; border-radius: 8px;
-               background: #fff; cursor: pointer; text-align: left; font-size: .875rem;
-               transition: all .15s; }
-    .add-btn:hover { border-color: #6366f1; color: #6366f1; background: #f0f0ff; }
-    .sections-list { display: flex; flex-direction: column; gap: .5rem; }
-    .section-item { display: flex; align-items: center; gap: .5rem; padding: 8px 10px;
-                    border-radius: 8px; border: 1px solid transparent; cursor: pointer;
-                    transition: all .15s; background: #fff; }
-    .section-item:hover { border-color: #e5e7eb; }
-    .section-item.selected { border-color: #6366f1; background: #f0f0ff; }
-    .drag-handle { color: #d1d5db; cursor: grab; font-size: 1rem; }
-    .type-name { flex: 1; font-size: .875rem; }
-    .item-actions { display: flex; gap: 4px; }
-    .item-actions button { background: none; border: none; cursor: pointer; padding: 2px; font-size: .875rem; }
-    .empty-hint { font-size: .8rem; color: #9ca3af; text-align: center; padding: 1rem 0; }
-  `]
+  .sidebar {
+    border-right: 1px solid #e5e7eb;
+    background: #fafafa;
+    overflow: hidden;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  .sidebar-block {
+    padding: 1rem;
+    border-bottom: 1px solid #f0f0f0;
+  }
+  .sidebar-block:last-child {
+    flex: 1;
+    overflow-y: auto;
+    min-height: 0;
+  }
+  .label { font-size: .7rem; font-weight: 600; color: #9ca3af; text-transform: uppercase;
+           letter-spacing: .08em; margin-bottom: .75rem; }
+  .section-buttons { display: flex; flex-direction: column; gap: .5rem; }
+  .add-btn { padding: 8px 12px; border: 1px dashed #d1d5db; border-radius: 8px;
+             background: #fff; cursor: pointer; text-align: left; font-size: .875rem;
+             transition: all .15s; }
+  .add-btn:hover { border-color: #6366f1; color: #6366f1; background: #f0f0ff; }
+  .sections-list { display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    max-height: 50%;
+    overflow-y: scroll;
+   padding: 0 0 2.5rem;}
+  .section-item { display: flex; align-items: center; gap: .5rem; padding: 8px 10px;
+                  border-radius: 8px; border: 1px solid transparent; cursor: pointer;
+                  transition: all .15s; background: #fff; }
+  .section-item:hover { border-color: #e5e7eb; }
+  .section-item.selected { border-color: #6366f1; background: #f0f0ff; }
+  .drag-handle { color: #d1d5db; cursor: grab; font-size: 1rem; }
+  .type-name { flex: 1; font-size: .875rem; }
+  .item-actions { display: flex; gap: 4px; }
+  .item-actions button { background: none; border: none; cursor: pointer; padding: 2px; font-size: .875rem; }
+  .empty-hint { font-size: .8rem; color: #9ca3af; text-align: center; padding: 1rem 0; }
+`]
 })
 export class SidebarComponent {
   sectionTypes: SectionType[] = ['header', 'hero', 'about', 'features', 'contact', 'footer'];

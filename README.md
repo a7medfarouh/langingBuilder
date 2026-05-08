@@ -15,7 +15,8 @@ LandingBuilder is a visual drag-and-drop page builder that allows users to desig
 - 📝 **Multiple Section Types**: Header, Hero, Features, About, Contact, and Footer components
 - 🎨 **Real-time Preview**: See changes instantly on the canvas
 - 🖼️ **Visual Editor**: Intuitive sidebar for editing section properties
-- 💾 **Export Functionality**: Export your landing page as standalone files
+- 💾 **Export Functionality**: Export your landing page as standalone HTML/CSS files
+- 🚀 **Angular Project Export**: Generate complete, runnable Angular projects from your designs
 - 📱 **Responsive Design**: Built with SCSS for flexible styling
 - ⚡ **Performance**: Angular 19 with optimized compilation
 
@@ -119,22 +120,29 @@ For more schematics options:
 ng generate --help
 ```
 
-## Architecture
+## Export Functionality
 
-### Core Services
+LandingBuilder provides two export options to suit different needs:
 
-- **BuilderService**: Manages the state of sections and provides methods for adding, updating, and removing sections
-- **ExportService**: Handles exporting the created landing page to HTML/CSS files
+### HTML/CSS Export
+Export your landing page as standalone HTML and CSS files that can be hosted anywhere without requiring a build process.
 
-### Models
+### Angular Project Export
+Generate a complete, runnable Angular project that includes:
+- ✅ **Full Angular Structure**: Complete project with all necessary files
+- ✅ **Component Generation**: Each section becomes a standalone Angular component
+- ✅ **SCSS Styling**: Preserved styling with SCSS compilation
+- ✅ **Package Configuration**: Ready-to-run package.json with all dependencies
+- ✅ **Build Configuration**: Angular CLI configuration for development and production builds
+- ✅ **TypeScript Support**: Full TypeScript setup with proper configurations
 
-- **Section**: Represents a page section with properties and configuration
+To export an Angular project:
+1. Design your landing page in the builder
+2. Click the "Export Angular Project" button
+3. Download the generated ZIP file
+4. Extract and run `npm install` then `ng serve`
 
-### Components
-
-- **Builder**: Main component orchestrating the entire builder interface
-- **Canvas**: Renders the preview of the landing page
-- **EditorPanel**: Allows editing properties of selected sections
+The exported project is a fully functional Angular application that you can customize further or deploy independently.
 - **Sidebar**: Displays available sections and manages the section tree
 
 ## Available Scripts
@@ -148,6 +156,7 @@ ng generate --help
 
 ## Dependencies
 
+- **jszip** - ZIP file generation for Angular project exports
 ### Production
 - **@angular/core** - Angular framework
 - **@angular/forms** - Form handling

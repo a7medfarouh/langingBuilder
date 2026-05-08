@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { SidebarComponent } from './sidebar/sidebar.component';
 
@@ -6,6 +6,7 @@ import { EditorPanelComponent } from './editor-panel/editor-panel.component';
 import { BuilderService } from '../core/services/builder.service';
 import { ExportService } from '../core/services/export.service';
 import { CanvasComponent } from './canvas/canvas.component';
+import { ExportAngularService } from '../core/services/exportAngular.service';
 
 @Component({
   selector: 'app-builder',
@@ -20,6 +21,7 @@ import { CanvasComponent } from './canvas/canvas.component';
         <div class="actions">
           <button (click)="save()" class="btn-ghost">💾 Save</button>
           <button (click)="export()" class="btn-primary">⬇️ Export HTML</button>
+          <button (click)="exportAngularFolder()" class="btn-primary">⬇️ Export Angular Folder</button>
         </div>
       </header>
 
@@ -47,6 +49,8 @@ import { CanvasComponent } from './canvas/canvas.component';
   `]
 })
 export class BuilderComponent implements OnInit {
+  private exporterAngular = inject(ExportAngularService);
+
   constructor(
     private builder: BuilderService,
     private exporter: ExportService
@@ -63,4 +67,7 @@ export class BuilderComponent implements OnInit {
   export(): void {
     this.exporter.exportToHTML(this.builder.sections());
   }
+  async exportAngularFolder(): Promise<void> {
+  await this.exporterAngular.exportToAngular(this.builder.sections(), 'my-landing');
+}
 }
